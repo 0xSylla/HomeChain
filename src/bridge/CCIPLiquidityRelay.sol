@@ -21,7 +21,7 @@ contract CCIPLiquidityRelay is ICCIPReceiver, Ownable {
     uint64 public s_spokeChainSelector;
 
     // Authorized counterparts
-    address public s_hubRelay;   // address of the relay on the Hub chain
+    address public s_hubRelay; // address of the relay on the Hub chain
     address public s_spokeRelay; // address of the relay on the Spoke chain (self if we're the spoke)
 
     // Authorized spoke contract that can request liquidity
@@ -96,18 +96,11 @@ contract CCIPLiquidityRelay is ICCIPReceiver, Ownable {
 
     /// @notice Send a liquidity request to the Hub via CCIP.
     /// @return requestId Unique identifier for tracking this request.
-    function requestLiquidity(uint256 amount, address borrower)
-        external
-        onlyUSDCRouter
-        returns (bytes32 requestId)
-    {
+    function requestLiquidity(uint256 amount, address borrower) external onlyUSDCRouter returns (bytes32 requestId) {
         requestId = keccak256(abi.encodePacked(block.timestamp, s_requestNonce++, borrower, amount));
 
         requests[requestId] = LiquidityRequest({
-            amount: amount,
-            borrower: borrower,
-            spokeChainId: s_spokeChainSelector,
-            fulfilled: false
+            amount: amount, borrower: borrower, spokeChainId: s_spokeChainSelector, fulfilled: false
         });
 
         // Encode the request payload
@@ -181,8 +174,7 @@ contract CCIPLiquidityRelay is ICCIPReceiver, Ownable {
     }
 
     function _handleFulfillment(CCIPTypes.Any2EVMMessage calldata message) internal {
-        (bytes32 requestId, uint256 amount, address borrower) =
-            abi.decode(message.data, (bytes32, uint256, address));
+        (bytes32 requestId, uint256 amount, address borrower) = abi.decode(message.data, (bytes32, uint256, address));
 
         LiquidityRequest storage req = requests[requestId];
         if (req.fulfilled) revert CCIPLiquidityRelay__RequestAlreadyFulfilled();

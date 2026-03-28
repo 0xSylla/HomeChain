@@ -56,13 +56,14 @@ contract MintDemoProperty is Script {
         address registry = vm.envAddress("REGISTRY_ADDRESS");
 
         vm.startBroadcast(config.account);
-        PropertyRegistry(registry).mintProperty(
-            config.account,
-            1,              // tokenId
-            750_000e8,      // $750k
-            6000,           // 60% LTV
-            1               // Prime
-        );
+        PropertyRegistry(registry)
+            .mintProperty(
+                config.account,
+                1, // tokenId
+                750_000e8, // $750k
+                6000, // 60% LTV
+                1 // Prime
+            );
         vm.stopBroadcast();
     }
 }

@@ -138,7 +138,7 @@ contract HomeLoanFacilitatorTest is Test {
         // Fee should be in the facilitator
         assertEq(gho.balanceOf(address(facilitator)), fee);
         // Bucket level should be net zero (minted then burned)
-        (,uint256 level,) = gho.s_facilitators(address(facilitator));
+        (, uint256 level,) = gho.s_facilitators(address(facilitator));
         assertEq(level, 0);
     }
 
@@ -232,12 +232,7 @@ contract MockFlashBorrower is IFlashBorrower {
 
 /// @dev Mock flash borrower that returns wrong callback value
 contract BadFlashBorrower is IFlashBorrower {
-    function onFlashLoan(address, address, uint256, uint256, bytes calldata)
-        external
-        pure
-        override
-        returns (bytes32)
-    {
+    function onFlashLoan(address, address, uint256, uint256, bytes calldata) external pure override returns (bytes32) {
         return bytes32(0);
     }
 }

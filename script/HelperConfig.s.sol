@@ -22,10 +22,10 @@ abstract contract CodeConstants {
 
 contract HelperConfig is CodeConstants, Script {
     struct NetworkConfig {
-        address account;          // deployer account
-        address usdc;             // USDC token address (address(0) = deploy mock)
-        address ccipRouter;       // CCIP Router (address(0) = deploy mock)
-        uint64 hubChainSelector;  // CCIP chain selector for the hub chain
+        address account; // deployer account
+        address usdc; // USDC token address (address(0) = deploy mock)
+        address ccipRouter; // CCIP Router (address(0) = deploy mock)
+        uint64 hubChainSelector; // CCIP chain selector for the hub chain
         uint64 spokeChainSelector; // CCIP chain selector for the spoke chain
     }
 

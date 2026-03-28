@@ -19,9 +19,9 @@ contract HomeChainSpoke is ReentrancyGuard, Ownable {
     // ── Types ──
 
     struct Position {
-        uint256 tokenId;           // deposited NFT (0 = no collateral)
+        uint256 tokenId; // deposited NFT (0 = no collateral)
         mapping(address asset => uint256) debt; // outstanding debt per asset
-        uint256 lastAccrual;       // timestamp of last interest accrual
+        uint256 lastAccrual; // timestamp of last interest accrual
     }
 
     // ── State ──

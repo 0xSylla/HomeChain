@@ -183,7 +183,9 @@ contract HomeChainSpokeTest is Test {
     function test_revert_borrowUnsupportedAsset() public {
         _depositCollateral();
         vm.prank(alice);
-        vm.expectRevert(abi.encodeWithSelector(HomeChainSpoke.HomeChainSpoke__UnsupportedAsset.selector, makeAddr("fake")));
+        vm.expectRevert(
+            abi.encodeWithSelector(HomeChainSpoke.HomeChainSpoke__UnsupportedAsset.selector, makeAddr("fake"))
+        );
         spoke.borrow(100e6, makeAddr("fake"));
     }
 

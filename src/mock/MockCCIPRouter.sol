@@ -46,9 +46,8 @@ contract MockCCIPRouter is ICCIPRouter {
         pm.delivered = false;
 
         for (uint256 i; i < message.tokenAmounts.length; i++) {
-            IERC20(message.tokenAmounts[i].token).safeTransferFrom(
-                msg.sender, address(this), message.tokenAmounts[i].amount
-            );
+            IERC20(message.tokenAmounts[i].token)
+                .safeTransferFrom(msg.sender, address(this), message.tokenAmounts[i].amount);
             pm.tokenAmounts.push(message.tokenAmounts[i]);
         }
 

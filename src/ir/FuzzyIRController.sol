@@ -11,16 +11,16 @@ contract FuzzyIRController {
     uint256 public constant RAY = 1e27;
 
     // Rate bounds (annualized)
-    uint256 public constant MIN_RATE = 1e25;   // 1%
-    uint256 public constant MAX_RATE = 50e25;  // 50%
+    uint256 public constant MIN_RATE = 1e25; // 1%
+    uint256 public constant MAX_RATE = 50e25; // 50%
 
     // Utilization breakpoints (in basis points, 10000 = 100%)
-    uint256 public constant U_LOW_END = 3000;       // 0-30% = low
-    uint256 public constant U_MED_START = 2000;     // 20% start of medium
-    uint256 public constant U_MED_END = 7000;       // 70% end of medium
-    uint256 public constant U_HIGH_START = 6000;     // 60% start of high
-    uint256 public constant U_HIGH_END = 9000;       // 90% end of high
-    uint256 public constant U_CRIT_START = 8500;     // 85% start of critical
+    uint256 public constant U_LOW_END = 3000; // 0-30% = low
+    uint256 public constant U_MED_START = 2000; // 20% start of medium
+    uint256 public constant U_MED_END = 7000; // 70% end of medium
+    uint256 public constant U_HIGH_START = 6000; // 60% start of high
+    uint256 public constant U_HIGH_END = 9000; // 90% end of high
+    uint256 public constant U_CRIT_START = 8500; // 85% start of critical
 
     // Base rates per zone per risk tier (ray). [riskTier-1][zone]
     // riskTier: 1=Prime, 2=Standard, 3=Distressed

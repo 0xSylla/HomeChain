@@ -27,13 +27,7 @@ contract SpokeHandler is Test {
     uint256 public ghost_depositsCount;
     uint256 public ghost_borrowCount;
 
-    constructor(
-        address _spoke,
-        address _nft,
-        address _registry,
-        address _oracle,
-        address _usdc
-    ) {
+    constructor(address _spoke, address _nft, address _registry, address _oracle, address _usdc) {
         spoke = HomeChainSpoke(_spoke);
         nft = PropertyNFT(_nft);
         registry = PropertyRegistry(_registry);

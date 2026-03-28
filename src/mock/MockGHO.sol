@@ -10,7 +10,7 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 contract MockGHO is ERC20, Ownable {
     struct Facilitator {
         uint256 bucketCapacity; // max GHO this facilitator can have minted
-        uint256 bucketLevel;    // current amount minted by this facilitator
+        uint256 bucketLevel; // current amount minted by this facilitator
         bool isActive;
     }
 
@@ -27,11 +27,7 @@ contract MockGHO is ERC20, Ownable {
     constructor() ERC20("GHO Stablecoin", "GHO") Ownable(msg.sender) {}
 
     function addFacilitator(address facilitator, uint256 bucketCapacity) external onlyOwner {
-        s_facilitators[facilitator] = Facilitator({
-            bucketCapacity: bucketCapacity,
-            bucketLevel: 0,
-            isActive: true
-        });
+        s_facilitators[facilitator] = Facilitator({bucketCapacity: bucketCapacity, bucketLevel: 0, isActive: true});
         emit FacilitatorAdded(facilitator, bucketCapacity);
     }
 

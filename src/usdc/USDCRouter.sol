@@ -83,11 +83,7 @@ contract USDCRouter is ReentrancyGuard, Ownable {
         // Insufficient local liquidity — request from Hub via CCIP
         requestId = i_relay.requestLiquidity(amount, borrower);
 
-        s_pendingBorrows[requestId] = PendingBorrow({
-            borrower: borrower,
-            amount: amount,
-            fulfilled: false
-        });
+        s_pendingBorrows[requestId] = PendingBorrow({borrower: borrower, amount: amount, fulfilled: false});
         s_pendingBorrowIds.push(requestId);
 
         emit CrossChainBorrowRequested(requestId, borrower, amount);

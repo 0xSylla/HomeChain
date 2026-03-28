@@ -46,13 +46,7 @@ contract SpokeInvariant is StdInvariant, Test {
         spoke.depositLiquidity(address(usdc), 10_000_000e6);
 
         // Deploy handler
-        handler = new SpokeHandler(
-            address(spoke),
-            address(nft),
-            address(registry),
-            address(oracle),
-            address(usdc)
-        );
+        handler = new SpokeHandler(address(spoke), address(nft), address(registry), address(oracle), address(usdc));
 
         // Transfer registry ownership to handler so it can mint properties
         registry.transferOwnership(address(handler));

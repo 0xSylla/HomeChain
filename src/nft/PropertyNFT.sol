@@ -15,10 +15,10 @@ contract PropertyNFT is ERC721, Ownable {
 
     struct PropertyData {
         uint256 appraisedValue; // USD, 8 decimals (Chainlink format)
-        uint256 ltv;            // basis points, e.g. 6000 = 60%
-        uint8 riskTier;         // 1=Prime, 2=Standard, 3=Distressed
-        uint40 lastUpdated;     // timestamp of last oracle refresh
-        bool isLocked;          // true when deposited as collateral
+        uint256 ltv; // basis points, e.g. 6000 = 60%
+        uint8 riskTier; // 1=Prime, 2=Standard, 3=Distressed
+        uint40 lastUpdated; // timestamp of last oracle refresh
+        bool isLocked; // true when deposited as collateral
     }
 
     mapping(uint256 tokenId => PropertyData) public s_properties;
@@ -62,13 +62,10 @@ contract PropertyNFT is ERC721, Ownable {
     }
 
     /// @notice Mint a new property NFT. Only callable by the registry.
-    function mint(
-        address to,
-        uint256 tokenId,
-        uint256 appraisedValue,
-        uint256 ltv,
-        uint8 riskTier
-    ) external onlyRegistry {
+    function mint(address to, uint256 tokenId, uint256 appraisedValue, uint256 ltv, uint8 riskTier)
+        external
+        onlyRegistry
+    {
         if (_ownerOf(tokenId) != address(0)) revert PropertyNFT__AlreadyMinted(tokenId);
 
         s_properties[tokenId] = PropertyData({
@@ -126,24 +123,44 @@ contract PropertyNFT is ERC721, Ownable {
             '<rect width="350" height="350" rx="20" fill="#1a1b2e"/>',
             '<text x="175" y="60" text-anchor="middle" fill="white" font-size="18" font-family="monospace">HomeChain Property</text>',
             _renderHouseIcon(),
-            '<text x="175" y="220" text-anchor="middle" fill="white" font-size="24" font-family="monospace">', valueStr, '</text>',
-            '<text x="175" y="260" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="monospace">LTV: ', (prop.ltv / 100).toString(), '%</text>',
-            '<rect x="100" y="280" width="150" height="30" rx="8" fill="', tierColor, '"/>',
-            '<text x="175" y="301" text-anchor="middle" fill="white" font-size="14" font-family="monospace">', tierLabel, '</text>',
-            '<text x="175" y="340" text-anchor="middle" fill="#64748b" font-size="10" font-family="monospace">#', tokenId.toString(), '</text>',
-            '</svg>'
+            '<text x="175" y="220" text-anchor="middle" fill="white" font-size="24" font-family="monospace">',
+            valueStr,
+            "</text>",
+            '<text x="175" y="260" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="monospace">LTV: ',
+            (prop.ltv / 100).toString(),
+            "%</text>",
+            '<rect x="100" y="280" width="150" height="30" rx="8" fill="',
+            tierColor,
+            '"/>',
+            '<text x="175" y="301" text-anchor="middle" fill="white" font-size="14" font-family="monospace">',
+            tierLabel,
+            "</text>",
+            '<text x="175" y="340" text-anchor="middle" fill="#64748b" font-size="10" font-family="monospace">#',
+            tokenId.toString(),
+            "</text>",
+            "</svg>"
         );
 
         string memory json = string.concat(
-            '{"name":"HomeChain Property #', tokenId.toString(),
+            '{"name":"HomeChain Property #',
+            tokenId.toString(),
             '","description":"Tokenized real estate collateral on HomeChain",',
-            '"image":"data:image/svg+xml;base64,', Base64.encode(bytes(svg)),
+            '"image":"data:image/svg+xml;base64,',
+            Base64.encode(bytes(svg)),
             '","attributes":[',
-            '{"trait_type":"Appraised Value","value":', prop.appraisedValue.toString(), '},',
-            '{"trait_type":"LTV","value":', prop.ltv.toString(), '},',
-            '{"trait_type":"Risk Tier","value":"', tierLabel, '"},',
-            '{"trait_type":"Locked","value":"', prop.isLocked ? "Yes" : "No", '"}',
-            ']}'
+            '{"trait_type":"Appraised Value","value":',
+            prop.appraisedValue.toString(),
+            "},",
+            '{"trait_type":"LTV","value":',
+            prop.ltv.toString(),
+            "},",
+            '{"trait_type":"Risk Tier","value":"',
+            tierLabel,
+            '"},',
+            '{"trait_type":"Locked","value":"',
+            prop.isLocked ? "Yes" : "No",
+            '"}',
+            "]}"
         );
 
         return string.concat("data:application/json;base64,", Base64.encode(bytes(json)));

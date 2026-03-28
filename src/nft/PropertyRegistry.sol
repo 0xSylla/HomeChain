@@ -15,7 +15,9 @@ contract PropertyRegistry is Ownable {
     mapping(address => bool) public s_allowlisted;
 
     event Allowlisted(address indexed account, bool status);
-    event PropertyMinted(address indexed to, uint256 indexed tokenId, uint256 appraisedValue, uint256 ltv, uint8 riskTier);
+    event PropertyMinted(
+        address indexed to, uint256 indexed tokenId, uint256 appraisedValue, uint256 ltv, uint8 riskTier
+    );
 
     error PropertyRegistry__NotAllowlisted(address account);
     error PropertyRegistry__InvalidLTV();
@@ -38,13 +40,10 @@ contract PropertyRegistry is Ownable {
     /// @param appraisedValue  Property value in USD (8 decimals)
     /// @param ltv        Loan-to-value in basis points (e.g., 6000 = 60%)
     /// @param riskTier   1=Prime, 2=Standard, 3=Distressed
-    function mintProperty(
-        address to,
-        uint256 tokenId,
-        uint256 appraisedValue,
-        uint256 ltv,
-        uint8 riskTier
-    ) external onlyOwner {
+    function mintProperty(address to, uint256 tokenId, uint256 appraisedValue, uint256 ltv, uint8 riskTier)
+        external
+        onlyOwner
+    {
         if (!s_allowlisted[to]) revert PropertyRegistry__NotAllowlisted(to);
         if (ltv == 0 || ltv > 10_000) revert PropertyRegistry__InvalidLTV();
         if (riskTier < 1 || riskTier > 3) revert PropertyRegistry__InvalidRiskTier();

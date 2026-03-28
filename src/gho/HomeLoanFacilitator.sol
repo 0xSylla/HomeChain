@@ -57,12 +57,7 @@ contract HomeLoanFacilitator is ReentrancyGuard, Ownable {
         _;
     }
 
-    constructor(
-        address _gho,
-        address _stkGho,
-        uint256 _autoStakeBps,
-        uint256 _flashMintFeeBps
-    ) Ownable(msg.sender) {
+    constructor(address _gho, address _stkGho, uint256 _autoStakeBps, uint256 _flashMintFeeBps) Ownable(msg.sender) {
         i_ghoToken = MockGHO(_gho);
         i_stkGho = MockStkGHO(_stkGho);
         s_autoStakeBps = _autoStakeBps;
@@ -172,11 +167,7 @@ contract HomeLoanFacilitator is ReentrancyGuard, Ownable {
 }
 
 interface IFlashBorrower {
-    function onFlashLoan(
-        address initiator,
-        address token,
-        uint256 amount,
-        uint256 fee,
-        bytes calldata data
-    ) external returns (bytes32);
+    function onFlashLoan(address initiator, address token, uint256 amount, uint256 fee, bytes calldata data)
+        external
+        returns (bytes32);
 }

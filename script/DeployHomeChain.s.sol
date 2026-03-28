@@ -44,11 +44,8 @@ contract DeployHomeChain is Script {
         contracts.registry = new PropertyRegistry(address(contracts.nft), address(contracts.oracle));
 
         // 2. Deploy spoke
-        contracts.spoke = new HomeChainSpoke(
-            address(contracts.nft),
-            address(contracts.oracle),
-            address(contracts.irController)
-        );
+        contracts.spoke =
+            new HomeChainSpoke(address(contracts.nft), address(contracts.oracle), address(contracts.irController));
 
         // 3. Deploy tokens (mock if no address provided)
         if (config.usdc == address(0)) {
@@ -75,8 +72,8 @@ contract DeployHomeChain is Script {
         contracts.facilitator = new HomeLoanFacilitator(
             address(contracts.gho),
             address(stkGHO),
-            500,  // 5% auto-stake
-            50    // 0.5% flash mint fee
+            500, // 5% auto-stake
+            50 // 0.5% flash mint fee
         );
 
         vm.stopBroadcast();

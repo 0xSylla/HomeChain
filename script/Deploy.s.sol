@@ -13,7 +13,8 @@ import {HomeLoanFacilitator} from "../src/gho/HomeLoanFacilitator.sol";
 
 contract Deploy is Script {
     function run() external {
-        uint256 deployerKey = vm.envOr("PRIVATE_KEY", uint256(0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80));
+        uint256 deployerKey =
+            vm.envOr("PRIVATE_KEY", uint256(0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80));
         address deployer = vm.addr(deployerKey);
 
         vm.startBroadcast(deployerKey);
@@ -48,8 +49,8 @@ contract Deploy is Script {
         HomeLoanFacilitator facilitator = new HomeLoanFacilitator(
             address(gho),
             address(stkGHO),
-            500,   // 5% auto-stake
-            50     // 0.5% flash mint fee
+            500, // 5% auto-stake
+            50 // 0.5% flash mint fee
         );
 
         // 7. Seed liquidity — mint USDC to spoke pool
